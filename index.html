@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luma — Conhecimento que Valoriza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --gold: #F5C400;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --card: #181818;
+    --border: #2a2a2a;
+    --green: #00C853;
+    --white: #F5F0E8;
+    --muted: #888;
+    --token: #F5C400;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* ── HERO ── */
+  #screen-home {
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(200,16,46,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(245,196,0,0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .grid-overlay {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(245,196,0,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(245,196,0,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .hero-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 28px;
+    position: relative; z-index: 10;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--gold);
+    letter-spacing: 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .flag-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%; border: 2px solid var(--border);
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.2rem;
+    transition: border-color .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .flag-btn:active { border-color: var(--gold); }
+
+  .hero-body {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 40px 28px;
+    position: relative; z-index: 10;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(245,196,0,0.1); border: 1px solid rgba(245,196,0,0.3);
+    border-radius: 40px; padding: 6px 14px;
+    font-size: .72rem; color: var(--gold); font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.2rem, 13vw, 5.5rem);
+    line-height: .95; letter-spacing: 2px;
+    animation: fadeUp .6s .1s ease both;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    margin-top: 20px; max-width: 340px;
+    font-size: .95rem; color: #bbb; line-height: 1.6;
+    font-weight: 400;
+    animation: fadeUp .6s .2s ease both;
+  }
+  .hero-cta {
+    margin-top: 36px; display: flex; flex-direction: column; gap: 12px;
+    width: 100%; max-width: 320px;
+    animation: fadeUp .6s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    border: none; border-radius: 12px;
+    padding: 17px 28px; font-size: 1rem; font-weight: 700;
+    font-family: 'Syne', sans-serif; cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .5px;
+  }
+  .btn-primary:active { transform: scale(.97); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 15px 28px; font-size: .95rem; font-weight: 600;
+    font-family: 'Syne', sans-serif; cursor: pointer;
+    transition: border-color .2s;
+  }
+  .btn-secondary:active { border-color: var(--gold); }
+
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px; justify-content: center;
+    animation: fadeUp .6s .4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold); }
+  .stat-lbl { font-size: .7rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  .hero-footer {
+    padding: 20px 28px; text-align: center;
+    border-top: 1px solid var(--border);
+    position: relative; z-index: 10;
+  }
+  .hero-footer p {
+    font-size: .8rem; color: var(--muted);
+    font-style: italic; line-height: 1.5;
+  }
+  .hero-footer span { color: var(--gold); }
+
+  /* ── AUTH ── */
+  #screen-auth {
+    background: var(--black); padding: 0;
+    align-items: stretch;
+  }
+  .auth-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .back-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1rem; color: var(--white);
+    flex-shrink: 0;
+  }
+  .auth-title { font-size: 1.1rem; font-weight: 700; }
+
+  .auth-tabs {
+    display: flex; border-bottom: 1px solid var(--border);
+  }
+  .auth-tab {
+    flex: 1; padding: 14px; text-align: center;
+    font-size: .9rem; font-weight: 600; cursor: pointer;
+    color: var(--muted); border-bottom: 2px solid transparent;
+    transition: all .2s;
+  }
+  .auth-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .auth-form { padding: 24px; flex: 1; overflow-y: auto; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: .78rem; color: var(--muted); margin-bottom: 6px; display: block; letter-spacing: .5px; text-transform: uppercase; }
+  .form-input, .form-select {
+    width: 100%; background: var(--card); border: 1.5px solid var(--border);
+    color: var(--white); border-radius: 10px;
+    padding: 13px 16px; font-size: .95rem; font-family: 'Syne', sans-serif;
+    outline: none; transition: border-color .2s; appearance: none;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--gold); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .invite-row {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(245,196,0,0.06); border: 1px dashed rgba(245,196,0,0.3);
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;
+  }
+  .invite-icon { font-size: 1.2rem; }
+  .invite-text { font-size: .82rem; color: #ccc; line-height: 1.4; }
+  .invite-text strong { color: var(--gold); }
+
+  /* ── DASHBOARD ── */
+  #screen-dash { background: var(--black); }
+  .dash-header {
+    padding: 20px 20px 0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .user-greeting { font-size: .85rem; color: var(--muted); }
+  .user-name { font-size: 1.15rem; font-weight: 700; }
+  .notif-btn {
+    width: 38px; height: 38px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer;
+  }
+
+  .balance-card {
+    margin: 20px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--red) 0%, #8B0000 100%);
+    padding: 24px; position: relative; overflow: hidden;
+  }
+  .balance-card::before {
+    content: ''; position: absolute;
+    width: 200px; height: 200px; background: rgba(255,255,255,0.05);
+    border-radius: 50%; right: -60px; top: -60px;
+  }
+  .balance-card::after {
+    content: ''; position: absolute;
+    width: 120px; height: 120px; background: rgba(255,255,255,0.04);
+    border-radius: 50%; right: 40px; bottom: -40px;
+  }
+  .balance-label { font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; opacity: .75; }
+  .balance-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; line-height: 1; margin: 6px 0;
+  }
+  .balance-sub { font-size: .8rem; opacity: .7; }
+  .balance-actions {
+    display: flex; gap: 10px; margin-top: 18px; position: relative; z-index: 1;
+  }
+  .bal-btn {
+    flex: 1; padding: 10px; border-radius: 10px;
+    background: rgba(255,255,255,0.15); border: none;
+    color: white; font-family: 'Syne', sans-serif; font-size: .82rem; font-weight: 600;
+    cursor: pointer; transition: background .2s;
+  }
+  .bal-btn:active { background: rgba(255,255,255,0.25); }
+
+  .tokens-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 20px 16px; padding: 14px 16px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .tokens-left { display: flex; align-items: center; gap: 10px; }
+  .token-icon { font-size: 1.4rem; }
+  .token-count { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--gold); }
+  .token-sub { font-size: .75rem; color: var(--muted); }
+  .earn-btn {
+    background: rgba(245,196,0,0.1); border: 1px solid rgba(245,196,0,0.3);
+    color: var(--gold); border-radius: 8px; padding: 7px 12px;
+    font-size: .78rem; font-weight: 700; font-family: 'Syne', sans-serif; cursor: pointer;
+  }
+
+  .section-title { font-size: .72rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin: 0 20px 12px; }
+
+  .game-cards { display: flex; flex-direction: column; gap: 12px; margin: 0 20px; }
+  .game-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer; transition: border-color .2s, transform .15s;
+    position: relative; overflow: hidden;
+  }
+  .game-card:active { transform: scale(.98); }
+  .game-card.featured { border-color: rgba(245,196,0,0.4); }
+  .game-card.featured::before {
+    content: 'POPULAR'; position: absolute; top: 0; right: 0;
+    background: var(--gold); color: var(--black);
+    font-size: .6rem; font-weight: 800; letter-spacing: 1px;
+    padding: 3px 8px; border-radius: 0 16px 0 8px;
+  }
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .card-info { flex: 1; }
+  .card-title { font-weight: 700; font-size: .95rem; margin-bottom: 3px; }
+  .card-desc { font-size: .78rem; color: var(--muted); line-height: 1.3; }
+  .card-arrow { color: var(--muted); font-size: 1.1rem; }
+
+  .bottom-nav {
+    display: flex; border-top: 1px solid var(--border);
+    padding: 10px 0 20px; margin-top: auto;
+    background: var(--black);
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 6px; cursor: pointer; color: var(--muted);
+    font-size: .65rem; font-weight: 600; letter-spacing: .5px; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-item.active { color: var(--gold); }
+  .nav-icon { font-size: 1.1rem; }
+
+  /* ── GAME ── */
+  #screen-game { background: var(--black); }
+  .game-topbar {
+    display: flex; align-items: center; padding: 16px 20px; gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .game-topbar .back-btn { background: var(--card); }
+  .game-topbar-title { font-weight: 700; font-size: 1rem; }
+  .game-progress { font-size: .78rem; color: var(--muted); margin-left: auto; }
+
+  .game-chat {
+    flex: 1; overflow-y: auto; padding: 20px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .chat-bg-overlay {
+    position: absolute; inset: 0; opacity: .03;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F5C400' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+  .msg-luma {
+    display: flex; gap: 10px; align-items: flex-start;
+    animation: fadeUp .3s ease;
+  }
+  .luma-avatar {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--red), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem; flex-shrink: 0; font-weight: 800;
+    font-family: 'Bebas Neue', sans-serif; color: var(--black);
+  }
+  .msg-bubble {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px 16px 16px 16px;
+    padding: 12px 16px; max-width: calc(100% - 50px);
+    font-size: .9rem; line-height: 1.5;
+  }
+  .msg-user {
+    display: flex; justify-content: flex-end;
+    animation: fadeUp .3s ease;
+  }
+  .msg-user .msg-bubble {
+    background: var(--red); border-color: var(--red);
+    border-radius: 16px 4px 16px 16px;
+  }
+  .question-box {
+    background: var(--card); border: 1.5px solid rgba(245,196,0,0.3);
+    border-radius: 16px; padding: 18px; margin-bottom: 8px;
+    animation: fadeUp .3s ease;
+  }
+  .question-label { font-size: .7rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .question-text { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+  .question-meta { font-size: .75rem; color: var(--muted); margin-top: 8px; }
+
+  .answers-grid { display: flex; flex-direction: column; gap: 8px; }
+  .answer-btn {
+    background: var(--card); border: 1.5px solid var(--border);
+    color: var(--white); border-radius: 12px; padding: 14px 16px;
+    font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 500;
+    cursor: pointer; text-align: left; transition: all .2s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .answer-btn:active { border-color: var(--gold); background: rgba(245,196,0,0.1); }
+  .answer-btn.correct { border-color: var(--green); background: rgba(0,200,83,0.12); }
+  .answer-btn.wrong { border-color: var(--red); background: rgba(200,16,46,0.12); }
+  .answer-letter {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: var(--border); display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700; color: var(--muted); flex-shrink: 0;
+  }
+
+  .bet-panel {
+    border-top: 1px solid var(--border); padding: 16px 20px;
+    background: var(--black);
+  }
+  .bet-label { font-size: .72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .bet-values { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .bet-chip {
+    background: var(--card); border: 1.5px solid var(--border);
+    color: var(--white); border-radius: 20px; padding: 8px 14px;
+    font-size: .82rem; font-weight: 600; cursor: pointer;
+    transition: all .2s; font-family: 'Syne', sans-serif;
+  }
+  .bet-chip.selected { background: rgba(245,196,0,0.15); border-color: var(--gold); color: var(--gold); }
+  .bet-confirm {
+    width: 100%; background: var(--green); color: var(--black);
+    border: none; border-radius: 12px; padding: 15px;
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: opacity .2s;
+  }
+  .bet-confirm:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ── RESULT OVERLAY ── */
+  .result-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.85);
+    backdrop-filter: blur(8px); z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 28px; opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .result-overlay.show { opacity: 1; pointer-events: all; }
+  .result-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 24px; padding: 32px 24px; text-align: center;
+    width: 100%; max-width: 340px;
+    transform: scale(.9); transition: transform .3s;
+  }
+  .result-overlay.show .result-card { transform: scale(1); }
+  .result-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+  .result-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; margin-bottom: 8px; }
+  .result-title.win { color: var(--green); }
+  .result-title.lose { color: var(--red); }
+  .result-msg { font-size: .9rem; color: #ccc; line-height: 1.5; margin-bottom: 20px; }
+  .result-gain {
+    background: rgba(0,200,83,0.1); border: 1px solid rgba(0,200,83,0.3);
+    border-radius: 12px; padding: 12px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--green);
+    margin-bottom: 20px;
+  }
+  .result-gain.loss { background: rgba(200,16,46,0.1); border-color: rgba(200,16,46,0.3); color: var(--red); }
+
+  /* ── INVITE SCREEN ── */
+  #screen-invite { background: var(--black); }
+  .invite-body { padding: 24px; flex: 1; }
+  .invite-hero-card {
+    background: linear-gradient(135deg, #1a1a00, #2a2200);
+    border: 1px solid rgba(245,196,0,0.3);
+    border-radius: 20px; padding: 24px; text-align: center; margin-bottom: 24px;
+  }
+  .invite-hero-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .invite-hero-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 8px; }
+  .invite-hero-desc { font-size: .85rem; color: #bbb; line-height: 1.5; }
+
+  .invite-steps { margin-bottom: 24px; }
+  .invite-step {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .step-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--gold); color: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: .85rem; flex-shrink: 0;
+  }
+  .step-info { font-size: .88rem; line-height: 1.5; }
+  .step-info strong { color: var(--gold); }
+
+  .link-box {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  }
+  .link-text { font-size: .8rem; color: var(--muted); flex: 1; word-break: break-all; }
+  .copy-btn {
+    background: var(--gold); color: var(--black);
+    border: none; border-radius: 8px; padding: 8px 14px;
+    font-size: .8rem; font-weight: 700; font-family: 'Syne', sans-serif; cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* ── ADMIN ── */
+  #screen-admin {
+    background: var(--black);
+    display: none;
+  }
+  #screen-admin.active { display: flex; }
+  .admin-header {
+    background: var(--red); padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .admin-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; }
+  .admin-badge {
+    margin-left: auto; background: rgba(0,0,0,.3); border-radius: 6px;
+    padding: 4px 10px; font-size: .7rem; letter-spacing: 1px;
+  }
+
+  .admin-tabs {
+    display: flex; overflow-x: auto; border-bottom: 1px solid var(--border);
+    background: var(--dark);
+  }
+  .admin-tabs::-webkit-scrollbar { display: none; }
+  .admin-tab {
+    padding: 12px 18px; font-size: .8rem; font-weight: 600;
+    color: var(--muted); cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; transition: all .2s;
+  }
+  .admin-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .admin-body { flex: 1; overflow-y: auto; padding: 20px; }
+  .admin-section { display: none; }
+  .admin-section.active { display: block; }
+
+  .admin-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; margin-bottom: 16px;
+  }
+  .admin-card-title { font-size: .72rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  .control-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .control-row:last-child { border-bottom: none; }
+  .control-label { font-size: .88rem; }
+  .control-sub { font-size: .73rem; color: var(--muted); }
+
+  .toggle {
+    width: 44px; height: 24px; background: var(--border);
+    border-radius: 12px; cursor: pointer; position: relative;
+    transition: background .2s; flex-shrink: 0;
+  }
+  .toggle.on { background: var(--green); }
+  .toggle::after {
+    content: ''; position: absolute;
+    width: 18px; height: 18px; background: white;
+    border-radius: 50%; top: 3px; left: 3px;
+    transition: transform .2s;
+  }
+  .toggle.on::after { transform: translateX(20px); }
+
+  .slider-row { margin: 12px 0; }
+  .slider-label { display: flex; justify-content: space-between; font-size: .82rem; margin-bottom: 6px; }
+  .slider-label span { color: var(--gold); font-weight: 700; }
+  input[type=range] {
+    width: 100%; accent-color: var(--gold); cursor: pointer;
+  }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; text-align: center;
+  }
+  .stat-card-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold); }
+  .stat-card-lbl { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  .api-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .api-input { flex: 1; }
+  .api-add-btn {
+    background: var(--green); color: var(--black); border: none;
+    border-radius: 8px; padding: 0 14px; font-weight: 700;
+    font-family: 'Syne', sans-serif; font-size: .85rem; cursor: pointer;
+  }
+
+  .payment-row {
+    background: rgba(0,200,83,0.06); border: 1px solid rgba(0,200,83,0.2);
+    border-radius: 10px; padding: 12px; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .payment-info { font-size: .85rem; }
+  .payment-sub { font-size: .73rem; color: var(--muted); }
+  .remove-btn {
+    background: rgba(200,16,46,0.2); border: none; color: var(--red);
+    border-radius: 6px; padding: 5px 10px; font-size: .75rem;
+    font-family: 'Syne', sans-serif; cursor: pointer;
+  }
+
+  /* ── ADMIN LOGIN ── */
+  .admin-login-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.95);
+    z-index: 200; display: flex; align-items: center; justify-content: center;
+    padding: 28px;
+  }
+  .admin-login-card {
+    background: var(--card); border: 1px solid var(--red);
+    border-radius: 20px; padding: 28px; width: 100%; max-width: 320px; text-align: center;
+  }
+  .admin-login-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--red); margin-bottom: 6px; }
+  .admin-login-sub { font-size: .82rem; color: var(--muted); margin-bottom: 20px; }
+
+  /* ── SAQUE ── */
+  .saque-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.9);
+    backdrop-filter: blur(8px); z-index: 150;
+    display: flex; align-items: flex-end; padding: 0;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .saque-overlay.show { opacity: 1; pointer-events: all; }
+  .saque-sheet {
+    width: 100%; background: var(--dark); border-radius: 24px 24px 0 0;
+    padding: 24px; border: 1px solid var(--border);
+    transform: translateY(100%); transition: transform .35s cubic-bezier(.25,.46,.45,.94);
+  }
+  .saque-overlay.show .saque-sheet { transform: translateY(0); }
+  .saque-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 20px; }
+  .saque-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; margin-bottom: 6px; }
+  .saque-sub { font-size: .85rem; color: var(--muted); margin-bottom: 20px; }
+  .method-cards { display: flex; gap: 10px; margin-bottom: 16px; }
+  .method-card {
+    flex: 1; background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 14px; text-align: center; cursor: pointer;
+    transition: border-color .2s;
+  }
+  .method-card.selected { border-color: var(--green); }
+  .method-card-icon { font-size: 1.4rem; margin-bottom: 4px; }
+  .method-card-name { font-size: .78rem; font-weight: 700; }
+
+  /* ── TUTORIAL ── */
+  .tutorial-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.95);
+    z-index: 180; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 28px;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .tutorial-overlay.show { opacity: 1; pointer-events: all; }
+  .tutorial-step { text-align: center; max-width: 320px; animation: fadeUp .4s ease; }
+  .tutorial-icon { font-size: 4rem; margin-bottom: 20px; }
+  .tutorial-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; margin-bottom: 10px; }
+  .tutorial-desc { font-size: .9rem; color: #ccc; line-height: 1.6; margin-bottom: 32px; }
+  .tutorial-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; }
+  .t-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background .2s; }
+  .t-dot.active { background: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .pulse { animation: pulse 2s ease-in-out infinite; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-60px);
+    background: var(--green); color: var(--black);
+    padding: 12px 20px; border-radius: 40px;
+    font-weight: 700; font-size: .85rem; z-index: 300;
+    transition: transform .3s; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--red); color: white; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="screen active" id="screen-home">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <nav class="hero-nav">
+    <div class="logo">LUMA</div>
+    <div class="flag-btn" id="flag-tap" title="Admin">🇦🇴</div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="badge">🎓 Conhecimento que Gera Valor</div>
+    <h1 class="hero-title">SABE MAIS.<br><span>GANHA</span> MAIS.</h1>
+    <p class="hero-sub">A plataforma angolana que transforma o teu conhecimento em recompensas reais. Joga, aprende e saca.</p>
+    <div class="hero-cta">
+      <button class="btn-primary pulse" onclick="showScreen('screen-auth'); setAuthTab('register')">🚀 Criar Conta Grátis</button>
+      <button class="btn-secondary" onclick="showScreen('screen-auth'); setAuthTab('login')">Já tenho conta</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">12K+</div>
+        <div class="stat-lbl">Jogadores</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5M Kz</div>
+        <div class="stat-lbl">Pagos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-lbl">Satisfação</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="hero-footer">
+    <p>💡 <span>"Cada pergunta que respondes é um passo mais perto da independência financeira."</span><br>Estuda. Joga. Cresce.</p>
+  </footer>
+</div>
+
+<!-- ══════════════ AUTH ══════════════ -->
+<div class="screen" id="screen-auth">
+  <div class="auth-header">
+    <div class="back-btn" onclick="showScreen('screen-home')">←</div>
+    <span class="auth-title">Bem-vindo à Luma</span>
+  </div>
+  <div class="auth-tabs">
+    <div class="auth-tab active" id="tab-register" onclick="setAuthTab('register')">Criar Conta</div>
+    <div class="auth-tab" id="tab-login" onclick="setAuthTab('login')">Entrar</div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="auth-form" id="form-register">
+    <div class="invite-row">
+      <div class="invite-icon">🎁</div>
+      <div class="invite-text">Tem um <strong>código de convite</strong>? Insere abaixo e ganhas bónus de entrada!</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Código de Convite (opcional)</label>
+      <input class="form-input" placeholder="ex: LUMA-AB1234" id="inv-code">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nome</label>
+        <input class="form-input" placeholder="Primeiro nome" id="reg-nome">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Apelido</label>
+        <input class="form-input" placeholder="Apelido" id="reg-apelido">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-mail</label>
+      <input class="form-input" type="email" placeholder="email@exemplo.com" id="reg-email">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Contacto</label>
+      <input class="form-input" type="tel" placeholder="+244 9XX XXX XXX" id="reg-tel">
+    </div>
+    <div class="form-group">
+      <label class="form-label">País</label>
+      <select class="form-select" id="reg-pais">
+        <option value="">Selecciona o País</option>
+        <option value="AO" selected>🇦🇴 Angola</option>
+        <option value="PT">🇵🇹 Portugal</option>
+        <option value="BR">🇧🇷 Brasil</option>
+        <option value="MZ">🇲🇿 Moçambique</option>
+        <option value="CV">🇨🇻 Cabo Verde</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Província</label>
+      <select class="form-select" id="reg-provincia">
+        <option value="">Selecciona a Província</option>
+        <option>Luanda</option><option>Benguela</option><option>Huíla</option>
+        <option>Huambo</option><option>Malanje</option><option>Cuando Cubango</option>
+        <option>Moxico</option><option>Lunda Sul</option><option>Lunda Norte</option>
+        <option>Bié</option><option>Cuanza Norte</option><option>Cuanza Sul</option>
+        <option>Namibe</option><option>Cabinda</option><option>Zaire</option>
+        <option>Uíge</option><option>Bengo</option><option>Cunene</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nível de Ensino</label>
+      <select class="form-select" id="reg-nivel">
+        <option value="">Selecciona o Nível</option>
+        <option>Ensino Primário</option>
+        <option>Ensino Secundário – 1º Ciclo (7ª–9ª)</option>
+        <option>Ensino Secundário – 2º Ciclo (10ª–12ª)</option>
+        <option>Ensino Superior – Licenciatura</option>
+        <option>Ensino Superior – Mestrado</option>
+        <option>Ensino Superior – Doutoramento</option>
+        <option>Formação Profissional</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Senha</label>
+      <input class="form-input" type="password" placeholder="Mínimo 6 caracteres" id="reg-senha">
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:8px" onclick="doRegister()">Criar Conta e Começar 🚀</button>
+    <p style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5">Ao criar conta, concordas com os nossos <span style="color:var(--gold)">Termos de Uso</span> e <span style="color:var(--gold)">Política de Privacidade</span>.</p>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="auth-form" id="form-login" style="display:none">
+    <div class="form-group">
+      <label class="form-label">E-mail</label>
+      <input class="form-input" type="email" placeholder="email@exemplo.com" id="log-email">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Senha</label>
+      <input class="form-input" type="password" placeholder="A tua senha" id="log-senha">
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:8px" onclick="doLogin()">Entrar</button>
+    <p style="font-size:.82rem;color:var(--gold);text-align:center;margin-top:16px;cursor:pointer">Esqueci a senha</p>
+  </div>
+</div>
+
+<!-- ══════════════ TUTORIAL ══════════════ -->
+<div class="tutorial-overlay" id="tutorial-overlay">
+  <div class="tutorial-step" id="tut-step"></div>
+  <div class="tutorial-dots" id="tut-dots"></div>
+  <button class="btn-primary" style="max-width:280px;width:100%" onclick="nextTutorial()">Próximo</button>
+</div>
+
+<!-- ══════════════ DASHBOARD ══════════════ -->
+<div class="screen" id="screen-dash">
+  <div class="dash-header">
+    <div>
+      <div class="user-greeting">Bem-vindo de volta 👋</div>
+      <div class="user-name" id="dash-username">João</div>
+    </div>
+    <div class="notif-btn">🔔</div>
+  </div>
+
+  <div class="balance-card">
+    <div class="balance-label">Saldo Disponível</div>
+    <div class="balance-amount" id="dash-saldo">0 Kz</div>
+    <div class="balance-sub">Tokens: <span id="dash-tokens">0</span> × 50 Kz = <span id="dash-tokens-val">0 Kz</span></div>
+    <div class="balance-actions">
+      <button class="bal-btn" onclick="showSaque()">💳 Sacar</button>
+      <button class="bal-btn" onclick="showScreen('screen-invite')">📲 Convidar</button>
+      <button class="bal-btn" onclick="alert('Depósito em breve!')">➕ Depositar</button>
+    </div>
+  </div>
+
+  <div class="tokens-row">
+    <div class="tokens-left">
+      <div class="token-icon">🪙</div>
+      <div>
+        <div class="token-count" id="tok-count">0 Tokens</div>
+        <div class="token-sub">Cada 5 convites = 4 tokens (+200 Kz)</div>
+      </div>
+    </div>
+    <button class="earn-btn" onclick="showScreen('screen-invite')">Ganhar</button>
+  </div>
+
+  <div class="section-title">O que queres fazer?</div>
+  <div class="game-cards">
+    <div class="game-card featured" onclick="startGame('luma')">
+      <div class="card-icon" style="background:linear-gradient(135deg,#C8102E,#8B0000)">🤖</div>
+      <div class="card-info">
+        <div class="card-title">Jogar com Luma</div>
+        <div class="card-desc">Responde perguntas de cultura geral angolana e ganha tokens</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="game-card" onclick="startGame('apostar')">
+      <div class="card-icon" style="background:linear-gradient(135deg,#F5C400,#c49a00)">💰</div>
+      <div class="card-info">
+        <div class="card-title">Apostar Tokens</div>
+        <div class="card-desc">Usa os teus tokens para multiplicar os teus ganhos</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="game-card" onclick="showScreen('screen-invite')">
+      <div class="card-icon" style="background:linear-gradient(135deg,#00C853,#007830)">👥</div>
+      <div class="card-info">
+        <div class="card-title">Convidar Amigos</div>
+        <div class="card-desc">5 convites validados = 4 tokens = 200 Kz</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="game-card" onclick="openParceria()">
+      <div class="card-icon" style="background:linear-gradient(135deg,#333,#111)">🤝</div>
+      <div class="card-info">
+        <div class="card-title">Fazer Parceria</div>
+        <div class="card-desc">Anuncia na Luma e alcança milhares de angolanos</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+  </div>
+
+  <div style="height:80px"></div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showDashTab('home')">
+      <div class="nav-icon">🏠</div><span>Início</span>
+    </div>
+    <div class="nav-item" onclick="startGame('luma')">
+      <div class="nav-icon">🎮</div><span>Jogar</span>
+    </div>
+    <div class="nav-item" onclick="showScreen('screen-invite')">
+      <div class="nav-icon">🎁</div><span>Convidar</span>
+    </div>
+    <div class="nav-item" onclick="showSaque()">
+      <div class="nav-icon">💳</div><span>Sacar</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ GAME SCREEN ══════════════ -->
+<div class="screen" id="screen-game" style="position:relative">
+  <div class="game-topbar">
+    <div class="back-btn" onclick="showScreen('screen-dash')">←</div>
+    <span class="game-topbar-title">Luma</span>
+    <div class="game-progress" id="game-progress">Pergunta 1/5</div>
+    <div style="font-size:.82rem;color:var(--gold);font-weight:700" id="game-score-top">0 Pts</div>
+  </div>
+
+  <div class="game-chat" id="game-chat">
+    <div class="chat-bg-overlay"></div>
+    <div class="msg-luma">
+      <div class="luma-avatar">L</div>
+      <div class="msg-bubble">Olá! Sou a <strong>Luma</strong> 👋 Vou testar os teus conhecimentos sobre Angola. Pronto para começar?</div>
+    </div>
+  </div>
+
+  <div class="bet-panel" id="bet-panel">
+    <div class="bet-label">Escolhe o valor da aposta</div>
+    <div class="bet-values" id="bet-chips"></div>
+    <button class="bet-confirm" id="bet-confirm-btn" onclick="confirmBet()" disabled>Jogar com esta aposta</button>
+  </div>
+</div>
+
+<!-- RESULT OVERLAY -->
+<div class="result-overlay" id="result-overlay">
+  <div class="result-card">
+    <div class="result-emoji" id="res-emoji"></div>
+    <div class="result-title" id="res-title"></div>
+    <div class="result-gain" id="res-gain"></div>
+    <div class="result-msg" id="res-msg"></div>
+    <button class="btn-primary" style="width:100%;margin-bottom:10px" onclick="nextQuestion()">Próxima Pergunta</button>
+    <button class="btn-secondary" style="width:100%" onclick="exitGame()">Voltar ao Início</button>
+  </div>
+</div>
+
+<!-- ══════════════ INVITE ══════════════ -->
+<div class="screen" id="screen-invite">
+  <div class="auth-header">
+    <div class="back-btn" onclick="showScreen('screen-dash')">←</div>
+    <span class="auth-title">Convidar Amigos</span>
+  </div>
+  <div class="invite-body">
+    <div class="invite-hero-card">
+      <div class="invite-hero-icon">🎁</div>
+      <div class="invite-hero-title">Ganha sem Jogar!</div>
+      <div class="invite-hero-desc">Por cada 5 amigos que se registam com o teu link, recebes automaticamente 4 tokens = <strong style="color:var(--gold)">200 Kz</strong>.</div>
+    </div>
+    <div class="section-title">Como funciona</div>
+    <div class="invite-steps">
+      <div class="invite-step">
+        <div class="step-num">1</div>
+        <div class="step-info">Copia o teu <strong>link único</strong> abaixo</div>
+      </div>
+      <div class="invite-step">
+        <div class="step-num">2</div>
+        <div class="step-info">Partilha com amigos via WhatsApp, Facebook ou SMS</div>
+      </div>
+      <div class="invite-step">
+        <div class="step-num">3</div>
+        <div class="step-info">Quando o teu amigo <strong>cria conta e joga 1 vez</strong>, conta como convite validado</div>
+      </div>
+      <div class="invite-step">
+        <div class="step-num">4</div>
+        <div class="step-info">A cada <strong>5 convites validados</strong> recebes 4 tokens (+200 Kz) automaticamente</div>
+      </div>
+    </div>
+
+    <div class="section-title">O teu link</div>
+    <div class="link-box">
+      <div class="link-text" id="invite-link-text">luma.ao/ref/LUMA-XXXX</div>
+      <button class="copy-btn" onclick="copyInvite()">Copiar</button>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="shareInvite()">📲 Partilhar Link</button>
+
+    <div style="margin-top:24px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px">
+      <div class="admin-card-title" style="margin-bottom:10px">Os teus Convites</div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:.85rem;color:var(--muted)">Total enviados</span>
+        <span style="font-weight:700" id="inv-sent">0</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="font-size:.85rem;color:var(--muted)">Validados</span>
+        <span style="font-weight:700;color:var(--green)" id="inv-valid">0</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0">
+        <span style="font-size:.85rem;color:var(--muted)">Próxima recompensa em</span>
+        <span style="font-weight:700;color:var(--gold)" id="inv-next">5 convites</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SAQUE SHEET ══════════════ -->
+<div class="saque-overlay" id="saque-overlay" onclick="hideSaque(event)">
+  <div class="saque-sheet">
+    <div class="saque-handle"></div>
+    <div class="saque-title">💳 Solicitar Saque</div>
+    <div class="saque-sub">Saldo disponível: <strong style="color:var(--gold)" id="saque-saldo-disp">0 Kz</strong></div>
+    <div class="section-title" style="margin:0 0 10px">Método de Pagamento</div>
+    <div class="method-cards">
+      <div class="method-card selected" id="meth-mcx" onclick="selectMethod('mcx')">
+        <div class="method-card-icon">📱</div>
+        <div class="method-card-name">Multicaixa Express</div>
+      </div>
+      <div class="method-card" id="meth-iban" onclick="selectMethod('iban')">
+        <div class="method-card-icon">🏦</div>
+        <div class="method-card-name">IBAN</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" id="method-label">Número Multicaixa Express</label>
+      <input class="form-input" placeholder="9XX XXX XXX" id="saque-dest">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Valor a Sacar (Kz)</label>
+      <input class="form-input" type="number" placeholder="Mínimo 1.000 Kz" id="saque-valor">
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="doSaque()">Confirmar Saque</button>
+  </div>
+</div>
+
+<!-- ══════════════ ADMIN LOGIN ══════════════ -->
+<div class="admin-login-overlay" id="admin-login-overlay" style="display:none">
+  <div class="admin-login-card">
+    <div class="admin-login-title">🔐 ACESSO RESTRITO</div>
+    <div class="admin-login-sub">Área exclusiva do administrador Luma</div>
+    <div class="form-group">
+      <input class="form-input" type="password" placeholder="Senha de administrador" id="admin-pwd-input">
+    </div>
+    <button class="btn-primary" style="width:100%;background:var(--red);margin-bottom:10px" onclick="verifyAdmin()">Entrar</button>
+    <button class="btn-secondary" style="width:100%" onclick="document.getElementById('admin-login-overlay').style.display='none'">Cancelar</button>
+  </div>
+</div>
+
+<!-- ══════════════ ADMIN ══════════════ -->
+<div class="screen" id="screen-admin">
+  <div class="admin-header">
+    <div class="back-btn" onclick="showScreen('screen-dash')" style="background:rgba(0,0,0,.3);border:none;color:white">←</div>
+    <span class="admin-title">PAINEL ADMIN</span>
+    <div class="admin-badge">RESTRITO</div>
+  </div>
+
+  <div class="admin-tabs">
+    <div class="admin-tab active" onclick="adminTab('utilizadores')">👤 Utilizadores</div>
+    <div class="admin-tab" onclick="adminTab('sistema')">⚙️ Sistema</div>
+    <div class="admin-tab" onclick="adminTab('banco')">🏦 Banco</div>
+    <div class="admin-tab" onclick="adminTab('api')">🔑 API</div>
+    <div class="admin-tab" onclick="adminTab('checkout')">💳 Checkout</div>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- UTILIZADORES -->
+    <div class="admin-section active" id="admin-utilizadores">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-card-num" id="a-total-users">0</div><div class="stat-card-lbl">Utilizadores</div></div>
+        <div class="stat-card"><div class="stat-card-num" id="a-active">0</div><div class="stat-card-lbl">Ativos Hoje</div></div>
+        <div class="stat-card"><div class="stat-card-num" id="a-bets">0</div><div class="stat-card-lbl">Apostas Total</div></div>
+        <div class="stat-card"><div class="stat-card-num" id="a-pago">0 Kz</div><div class="stat-card-lbl">Total Pago</div></div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Utilizadores Recentes</div>
+        <div id="users-list" style="font-size:.83rem;color:var(--muted)">Nenhum utilizador ainda.</div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Relatório de Apostas</div>
+        <div id="bets-list" style="font-size:.83rem;color:var(--muted)">Sem apostas registadas.</div>
+      </div>
+    </div>
+
+    <!-- SISTEMA -->
+    <div class="admin-section" id="admin-sistema">
+      <div class="admin-card">
+        <div class="admin-card-title">Controlo do Jogo</div>
+        <div class="slider-row">
+          <div class="slider-label">Probabilidade de Ganho <span id="sl-prob-val">70%</span></div>
+          <input type="range" min="50" max="95" value="70" id="sl-prob" oninput="document.getElementById('sl-prob-val').textContent=this.value+'%'; adminState.winChance=parseInt(this.value)">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Máximo de Ganho <span id="sl-max-val">1.000 Kz</span></div>
+          <input type="range" min="1000" max="50000" step="500" value="1000" id="sl-max" oninput="document.getElementById('sl-max-val').textContent=parseInt(this.value).toLocaleString()+' Kz'; adminState.maxGain=parseInt(this.value)">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Perguntas por Sessão <span id="sl-q-val">5</span></div>
+          <input type="range" min="3" max="20" value="5" id="sl-q" oninput="document.getElementById('sl-q-val').textContent=this.value; adminState.questionsPerSession=parseInt(this.value)">
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Funcionalidades</div>
+        <div class="control-row">
+          <div><div class="control-label">Jogar com Luma</div><div class="control-sub">Habilitar modo IA</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="control-row">
+          <div><div class="control-label">Sistema de Convites</div><div class="control-sub">Permitir convites</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="control-row">
+          <div><div class="control-label">Saques Automáticos</div><div class="control-sub">Aprovação automática</div></div>
+          <div class="toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="control-row">
+          <div><div class="control-label">Feedback por Áudio</div><div class="control-sub">Activar sons de acerto/erro</div></div>
+          <div class="toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="control-row">
+          <div><div class="control-label">Publicidade Interna</div><div class="control-sub">Mostrar anúncios</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Valores de Aposta Permitidos</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px" id="bet-values-admin">
+          <span class="bet-chip selected">200 Kz</span>
+          <span class="bet-chip selected">500 Kz</span>
+          <span class="bet-chip selected">1.000 Kz</span>
+          <span class="bet-chip selected">1.500 Kz</span>
+          <span class="bet-chip selected">2.000 Kz</span>
+          <span class="bet-chip">5.000 Kz</span>
+        </div>
+        <div style="font-size:.75rem;color:var(--muted)">Clica para activar/desactivar cada valor.</div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Fundo do Chat</div>
+        <div style="font-size:.85rem;color:var(--muted);margin-bottom:10px">Carrega uma imagem de fundo para o chat do jogo</div>
+        <input type="file" accept="image/*" onchange="changeChatBg(event)" style="font-size:.82rem;color:var(--muted)">
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Mensagens Motivacionais</div>
+        <div id="motivational-msgs" style="font-size:.82rem;line-height:2;color:var(--muted)"></div>
+      </div>
+    </div>
+
+    <!-- BANCO -->
+    <div class="admin-section" id="admin-banco">
+      <div class="admin-card">
+        <div class="admin-card-title">Multicaixa Express</div>
+        <div class="form-group">
+          <label class="form-label">Número MCX Destino</label>
+          <input class="form-input" placeholder="9XX XXX XXX" id="admin-mcx">
+        </div>
+        <button class="btn-primary" style="width:100%" onclick="savePayment('mcx')">Guardar MCX</button>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">IBANs Configurados</div>
+        <div id="iban-list"></div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input class="form-input" placeholder="AO06 XXXX XXXX XXXX" id="new-iban" style="flex:1">
+          <input class="form-input" placeholder="Banco" id="new-banco" style="width:100px">
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:10px" onclick="addIban()">Adicionar IBAN</button>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Saques Pendentes</div>
+        <div id="saques-pendentes" style="font-size:.83rem;color:var(--muted)">Nenhum saque pendente.</div>
+      </div>
+    </div>
+
+    <!-- API -->
+    <div class="admin-section" id="admin-api">
+      <div class="admin-card">
+        <div class="admin-card-title">Chaves de API</div>
+        <div id="api-keys-list"></div>
+        <div style="margin-top:14px">
+          <div class="form-group">
+            <label class="form-label">Serviço</label>
+            <select class="form-select" id="new-api-service">
+              <option>OpenAI (ChatGPT)</option>
+              <option>Gemini (Google)</option>
+              <option>Supabase</option>
+              <option>Apenay</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="api-input-row">
+            <input class="form-input api-input" type="password" placeholder="sk-..." id="new-api-key">
+            <button class="api-add-btn" onclick="addApiKey()">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">WhatsApp de Parceria</div>
+        <div class="form-group">
+          <label class="form-label">Número WhatsApp Admin</label>
+          <input class="form-input" placeholder="+244 9XX XXX XXX" id="admin-wa" value="+244900000000">
+        </div>
+        <button class="btn-primary" style="width:100%" onclick="saveWA()">Guardar</button>
+      </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div class="admin-section" id="admin-checkout">
+      <div class="admin-card">
+        <div class="admin-card-title">Publicidade</div>
+        <div class="slider-row">
+          <div class="slider-label">Duração do Anúncio <span id="sl-ad-val">15s</span></div>
+          <input type="range" min="5" max="60" value="15" id="sl-ad" oninput="document.getElementById('sl-ad-val').textContent=this.value+'s'">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label">Intervalo entre Anúncios <span id="sl-int-val">5 perguntas</span></div>
+          <input type="range" min="1" max="10" value="5" id="sl-int" oninput="document.getElementById('sl-int-val').textContent=this.value+' perguntas'">
+        </div>
+        <div class="control-row">
+          <div><div class="control-label">Anúncios de Livros/Manuais</div></div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Limite de Convites</div>
+        <div class="slider-row">
+          <div class="slider-label">Máx. tokens por convites/mês <span id="sl-inv-val">20</span></div>
+          <input type="range" min="4" max="100" value="20" id="sl-inv" oninput="document.getElementById('sl-inv-val').textContent=this.value">
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Segurança</div>
+        <div class="control-row">
+          <div><div class="control-label">IP Whitelist</div><div class="control-sub">Em desenvolvimento</div></div>
+          <div class="toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="control-row">
+          <div><div class="control-label">Autenticação Biométrica</div><div class="control-sub">Em desenvolvimento</div></div>
+          <div class="toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+// ── STATE ──
+const state = {
+  currentUser: null,
+  saldo: 0,
+  tokens: 0,
+  invitesSent: 0,
+  invitesValidated: 0,
+  totalBets: 0,
+};
+const adminState = {
+  winChance: 70,
+  maxGain: 1000,
+  questionsPerSession: 5,
+  waNumber: '+244900000000',
+  apiKeys: [],
+  ibans: [],
+  users: [],
+  bets: [],
+  motivationalWin: ['Você é um génio! 🏆','Incrível! Continua assim!','Conhecimento recompensado! 💰'],
+  motivationalLose: ['Estuda mais e volta! 📚','Não desistas! O próximo é teu!','Cada erro é uma lição! 💪'],
+};
+
+// ── QUESTIONS ──
+const questions = [
+  { q:'Qual é a capital de Angola?', opts:['Luanda','Benguela','Huambo','Cabinda'], ans:0, cat:'Geografia' },
+  { q:'Quando Angola alcançou a independência?', opts:['11 Nov 1975','11 Nov 1976','4 Abr 1974','27 Mar 1975'], ans:0, cat:'História' },
+  { q:'Qual é a moeda oficial de Angola?', opts:['Kwanza','Metical','Rand','Dólar'], ans:0, cat:'Economia' },
+  { q:'Qual é o rio mais extenso de Angola?', opts:['Rio Cuanza','Rio Cubango','Rio Congo','Rio Zambeze'], ans:0, cat:'Geografia' },
+  { q:'O petróleo representa aproximadamente quanto do PIB angolano?', opts:['Mais de 30%','Menos de 10%','Exatamente 50%','Cerca de 5%'], ans:0, cat:'Economia' },
+  { q:'Qual é a língua oficial de Angola?', opts:['Português','Quimbundo','Kicongo','Umbundo'], ans:0, cat:'Cultura' },
+  { q:'Qual presidente liderou Angola após a independência?', opts:['Agostinho Neto','Jonas Savimbi','Holden Roberto','Eduardo dos Santos'], ans:0, cat:'História' },
+  { q:'Qual é a maior etnia de Angola?', opts:['Ovimbundo','Ambundo','Kongo','Lwena'], ans:0, cat:'Cultura' },
+  { q:'Qual é o principal produto de exportação de Angola?', opts:['Petróleo','Diamantes','Café','Madeira'], ans:0, cat:'Economia' },
+  { q:'Quantas províncias tem Angola?', opts:['18','16','20','14'], ans:0, cat:'Geografia' },
+];
+
+// ── GAME STATE ──
+let gameState = { qIndex:0, score:0, bet:0, totalQ:5, currentQ:null, phase:'bet' };
+
+// ── FLAG TAP (admin) ──
+let flagTaps = 0, flagTimer = null;
+document.getElementById('flag-tap').addEventListener('click', () => {
+  flagTaps++;
+  clearTimeout(flagTimer);
+  flagTimer = setTimeout(() => { flagTaps = 0; }, 1200);
+  if (flagTaps >= 3) { flagTaps = 0; showAdminLogin(); }
+});
+
+// ── SCREENS ──
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── AUTH TABS ──
+function setAuthTab(tab) {
+  document.getElementById('form-register').style.display = tab==='register' ? 'block' : 'none';
+  document.getElementById('form-login').style.display    = tab==='login'    ? 'block' : 'none';
+  document.getElementById('tab-register').classList.toggle('active', tab==='register');
+  document.getElementById('tab-login').classList.toggle('active', tab==='login');
+}
+
+// ── REGISTER ──
+function doRegister() {
+  const nome = document.getElementById('reg-nome').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  if (!nome || !email) { showToast('Preenche os campos obrigatórios', true); return; }
+  const user = {
+    name: nome + ' ' + document.getElementById('reg-apelido').value.trim(),
+    email, tel: document.getElementById('reg-tel').value,
+    pais: document.getElementById('reg-pais').value,
+    provincia: document.getElementById('reg-provincia').value,
+    nivel: document.getElementById('reg-nivel').value,
+    inviteCode: 'LUMA-' + Math.random().toString(36).substr(2,6).toUpperCase(),
+    joinDate: new Date().toLocaleDateString('pt-AO'),
+    inviteRef: document.getElementById('inv-code').value || null,
+  };
+  adminState.users.push(user);
+  state.currentUser = user;
+  state.saldo = 0; state.tokens = 0;
+  updateAdminStats();
+  showTutorial();
+}
+
+// ── LOGIN ──
+function doLogin() {
+  const email = document.getElementById('log-email').value.trim();
+  if (!email) { showToast('Insere o teu e-mail', true); return; }
+  // Demo login
+  state.currentUser = { name: 'Demo User', email, inviteCode: 'LUMA-DEMO01' };
+  state.saldo = 2500; state.tokens = 4;
+  enterDashboard();
+}
+
+// ── TUTORIAL ──
+const tutorialSteps = [
+  { icon:'🤖', title:'Bem-vindo à Luma!', desc:'Sou a tua assistente de conhecimento. Responde perguntas de cultura geral angolana e ganha recompensas reais em Kwanzas!' },
+  { icon:'🪙', title:'Sistema de Tokens', desc:'Cada token vale 50 Kz. Ganha tokens convidando amigos (5 convites = 4 tokens) e usa-os para apostas que podem multiplicar os teus ganhos.' },
+  { icon:'🎯', title:'Como Jogar', desc:'Escolhe o valor da tua aposta, responde à pergunta corretamente e multiplica os teus tokens. Quanto mais sabes, mais ganhas!' },
+  { icon:'💳', title:'Saque Fácil', desc:'Os teus ganhos podem ser sacados via Multicaixa Express ou transferência IBAN diretamente para a tua conta bancária.' },
+];
+let tutStep = 0;
+
+function showTutorial() {
+  tutStep = 0;
+  document.getElementById('tutorial-overlay').classList.add('show');
+  renderTutStep();
+}
+
+function renderTutStep() {
+  const s = tutorialSteps[tutStep];
+  document.getElementById('tut-step').innerHTML = `
+    <div class="tutorial-icon">${s.icon}</div>
+    <div class="tutorial-title">${s.title}</div>
+    <div class="tutorial-desc">${s.desc}</div>`;
+  const dots = document.getElementById('tut-dots');
+  dots.innerHTML = tutorialSteps.map((_,i) =>
+    `<div class="t-dot ${i===tutStep?'active':''}"></div>`).join('');
+  const btn = document.querySelector('.tutorial-overlay .btn-primary');
+  btn.textContent = tutStep < tutorialSteps.length-1 ? 'Próximo' : 'Começar a Jogar! 🚀';
+}
+
+function nextTutorial() {
+  if (tutStep < tutorialSteps.length-1) { tutStep++; renderTutStep(); return; }
+  document.getElementById('tutorial-overlay').classList.remove('show');
+  enterDashboard();
+}
+
+// ── DASHBOARD ──
+function enterDashboard() {
+  updateDashboard();
+  showScreen('screen-dash');
+}
+
+function updateDashboard() {
+  if (!state.currentUser) return;
+  document.getElementById('dash-username').textContent = state.currentUser.name.split(' ')[0];
+  document.getElementById('dash-saldo').textContent = state.saldo.toLocaleString('pt-AO') + ' Kz';
+  document.getElementById('dash-tokens').textContent = state.tokens;
+  document.getElementById('dash-tokens-val').textContent = (state.tokens * 50).toLocaleString('pt-AO') + ' Kz';
+  document.getElementById('tok-count').textContent = state.tokens + ' Tokens';
+  document.getElementById('saque-saldo-disp').textContent = state.saldo.toLocaleString('pt-AO') + ' Kz';
+  if (state.currentUser.inviteCode) {
+    document.getElementById('invite-link-text').textContent = 'luma.ao/ref/' + state.currentUser.inviteCode;
+  }
+  document.getElementById('inv-sent').textContent = state.invitesSent;
+  document.getElementById('inv-valid').textContent = state.invitesValidated;
+  const next = 5 - (state.invitesValidated % 5);
+  document.getElementById('inv-next').textContent = next + ' convite' + (next>1?'s':'');
+}
+
+// ── GAME ──
+const betValues = [200,500,1000,1500,2000];
+
+function startGame(mode) {
+  gameState = { qIndex:0, score:0, bet:0, totalQ: adminState.questionsPerSession, currentQ:null, phase:'bet' };
+  const chat = document.getElementById('game-chat');
+  chat.innerHTML = `
+    <div class="msg-luma">
+      <div class="luma-avatar">L</div>
+      <div class="msg-bubble">Olá! Vamos começar 🎯 Escolhe o valor da tua aposta e responde às perguntas. Boa sorte!</div>
+    </div>`;
+  renderBetPanel();
+  showScreen('screen-game');
+  updateGameProgress();
+}
+
+function renderBetPanel() {
+  const chips = document.getElementById('bet-chips');
+  chips.innerHTML = betValues.map(v =>
+    `<span class="bet-chip" onclick="selectBet(${v},this)">${v>=1000?(v/1000).toFixed(v%1000?1:0)+'K':v} Kz</span>`
+  ).join('');
+  gameState.bet = 0;
+  document.getElementById('bet-confirm-btn').disabled = true;
+}
+
+function selectBet(val, el) {
+  document.querySelectorAll('.bet-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  gameState.bet = val;
+  document.getElementById('bet-confirm-btn').disabled = false;
+}
+
+function confirmBet() {
+  if (!gameState.bet) return;
+  document.getElementById('bet-panel').style.display = 'none';
+  showQuestion();
+}
+
+function shuffleQuestions() {
+  return [...questions].sort(() => Math.random() - .5);
+}
+
+let shuffled = [];
+function showQuestion() {
+  if (!shuffled.length || gameState.qIndex === 0) shuffled = shuffleQuestions();
+  gameState.currentQ = shuffled[gameState.qIndex % shuffled.length];
+  const q = gameState.currentQ;
+  const chat = document.getElementById('game-chat');
+
+  const shuffledOpts = q.opts.map((o,i) => ({o,i})).sort(() => Math.random()-.5);
+  const correctShuffled = shuffledOpts.findIndex(x => x.i === q.ans);
+  gameState.shuffledOpts = shuffledOpts;
+  gameState.correctAnswerIndex = correctShuffled;
+
+  const letters = ['A','B','C','D'];
+  const optHtml = shuffledOpts.map((x,i) =>
+    `<button class="answer-btn" onclick="answerQ(${i},this)">
+      <span class="answer-letter">${letters[i]}</span>${x.o}
+    </button>`).join('');
+
+  chat.innerHTML += `
+    <div class="question-box">
+      <div class="question-label">📌 ${q.cat}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="question-meta">Aposta: ${gameState.bet.toLocaleString()} Kz</div>
+    </div>
+    <div class="answers-grid" id="answers-grid-${gameState.qIndex}">${optHtml}</div>`;
+
+  chat.scrollTop = chat.scrollHeight;
+  updateGameProgress();
+}
+
+function answerQ(selectedIdx, el) {
+  const grid = el.closest('.answers-grid');
+  grid.querySelectorAll('.answer-btn').forEach(b => b.disabled = true);
+
+  const isCorrect = selectedIdx === gameState.correctAnswerIndex;
+  // Apply win chance
+  const rand = Math.random() * 100;
+  const wins = rand < adminState.winChance;
+  const finalResult = isCorrect && wins;
+
+  grid.querySelectorAll('.answer-btn').forEach((b, i) => {
+    if (i === gameState.correctAnswerIndex) b.classList.add('correct');
+  });
+  if (!finalResult) el.classList.add('wrong');
+
+  const gain = finalResult ? Math.min(gameState.bet * 2, adminState.maxGain) : 0;
+  const loss = !finalResult ? gameState.bet : 0;
+
+  if (finalResult) { state.saldo += gain; gameState.score += gain; }
+  else { state.saldo = Math.max(0, state.saldo - loss); }
+
+  // Log bet
+  adminState.bets.push({
+    user: state.currentUser?.name || 'Anónimo',
+    tokens: Math.ceil(gameState.bet/50),
+    valor: gameState.bet,
+    ganho: gain,
+    perda: loss,
+    data: new Date().toLocaleString('pt-AO'),
+    origem: state.currentUser?.inviteRef || 'Direto',
+  });
+  state.totalBets++;
+  updateAdminStats();
+  showResult(finalResult, gain, loss);
+}
+
+function showResult(win, gain, loss) {
+  const msgs = win ? adminState.motivationalWin : adminState.motivationalLose;
+  const msg = msgs[Math.floor(Math.random() * msgs.length)];
+  document.getElementById('res-emoji').textContent = win ? '🏆' : '😔';
+  document.getElementById('res-title').textContent = win ? 'ACERTO!' : 'ERROU!';
+  document.getElementById('res-title').className = 'result-title ' + (win?'win':'lose');
+  document.getElementById('res-gain').textContent = win ? '+' + gain.toLocaleString() + ' Kz' : '-' + loss.toLocaleString() + ' Kz';
+  document.getElementById('res-gain').className = 'result-gain' + (win?'':' loss');
+  document.getElementById('res-msg').textContent = msg;
+  document.getElementById('result-overlay').classList.add('show');
+}
+
+function nextQuestion() {
+  document.getElementById('result-overlay').classList.remove('show');
+  gameState.qIndex++;
+  if (gameState.qIndex >= gameState.totalQ) {
+    endGame(); return;
+  }
+  document.getElementById('bet-panel').style.display = 'block';
+  renderBetPanel();
+  const chat = document.getElementById('game-chat');
+  chat.innerHTML += `<div class="msg-luma"><div class="luma-avatar">L</div><div class="msg-bubble">Próxima pergunta! Escolhe a tua aposta 🎯</div></div>`;
+  chat.scrollTop = chat.scrollHeight;
+  updateGameProgress();
+  updateDashboard();
+}
+
+function endGame() {
+  document.getElementById('result-overlay').classList.remove('show');
+  document.getElementById('bet-panel').style.display = 'none';
+  const chat = document.getElementById('game-chat');
+  chat.innerHTML += `
+    <div class="msg-luma">
+      <div class="luma-avatar">L</div>
+      <div class="msg-bubble">
+        🎉 Sessão terminada! Pontuação: <strong>${gameState.score.toLocaleString()} Kz</strong>.<br><br>
+        Saldo actual: <strong>${state.saldo.toLocaleString()} Kz</strong>.<br><br>
+        Continua a estudar para melhorares os teus resultados! 📚
+      </div>
+    </div>
+    <div style="padding:16px 0">
+      <button class="btn-primary" style="width:100%;margin-bottom:10px" onclick="startGame('luma')">Jogar Novamente 🔄</button>
+      <button class="btn-secondary" style="width:100%" onclick="exitGame()">Voltar ao Início</button>
+    </div>`;
+  chat.scrollTop = chat.scrollHeight;
+  updateDashboard();
+}
+
+function exitGame() {
+  document.getElementById('result-overlay').classList.remove('show');
+  document.getElementById('bet-panel').style.display = 'block';
+  updateDashboard();
+  showScreen('screen-dash');
+}
+
+function updateGameProgress() {
+  document.getElementById('game-progress').textContent = `Pergunta ${gameState.qIndex+1}/${gameState.totalQ}`;
+  document.getElementById('game-score-top').textContent = gameState.score.toLocaleString() + ' Kz';
+}
+
+// ── INVITE ──
+function copyInvite() {
+  const link = document.getElementById('invite-link-text').textContent;
+  navigator.clipboard?.writeText('https://' + link).catch(()=>{});
+  showToast('Link copiado! ✅');
+  state.invitesSent++;
+  updateDashboard();
+}
+
+function shareInvite() {
+  const link = 'https://' + document.getElementById('invite-link-text').textContent;
+  const text = `Junta-te à Luma e ganha dinheiro com o teu conhecimento! 🎓💰\n${link}`;
+  if (navigator.share) {
+    navigator.share({ title:'Luma', text, url: link });
+  } else {
+    const wa = 'https://wa.me/?text=' + encodeURIComponent(text);
+    window.open(wa, '_blank');
+  }
+  state.invitesSent++;
+  updateDashboard();
+}
+
+// ── SAQUE ──
+let selectedMethod = 'mcx';
+function showSaque() {
+  updateDashboard();
+  document.getElementById('saque-overlay').classList.add('show');
+}
+function hideSaque(e) {
+  if (e.target === document.getElementById('saque-overlay')) document.getElementById('saque-overlay').classList.remove('show');
+}
+function selectMethod(m) {
+  selectedMethod = m;
+  document.getElementById('meth-mcx').classList.toggle('selected', m==='mcx');
+  document.getElementById('meth-iban').classList.toggle('selected', m==='iban');
+  document.getElementById('method-label').textContent = m==='mcx' ? 'Número Multicaixa Express' : 'Número IBAN';
+}
+function doSaque() {
+  const dest = document.getElementById('saque-dest').value.trim();
+  const val = parseInt(document.getElementById('saque-valor').value);
+  if (!dest || !val || val < 1000) { showToast('Preenche os dados correctamente (mínimo 1.000 Kz)', true); return; }
+  if (val > state.saldo) { showToast('Saldo insuficiente', true); return; }
+  state.saldo -= val;
+  updateDashboard();
+  document.getElementById('saque-overlay').classList.remove('show');
+  showToast('Saque solicitado! Processamento em 24h ✅');
+  adminState.bets.push({
+    user: state.currentUser?.name,
+    tokens: 0,
+    valor: -val,
+    ganho: 0,
+    perda: val,
+    data: new Date().toLocaleString('pt-AO'),
+    origem: 'SAQUE',
+  });
+  updateAdminStats();
+}
+
+// ── PARCERIA ──
+function openParceria() {
+  const wa = adminState.waNumber || '+244900000000';
+  const msg = encodeURIComponent(`Olá! Tenho interesse em fazer parceria com a Luma. País: ${state.currentUser?.pais||'Angola'}.`);
+  window.open(`https://wa.me/${wa.replace(/\D/g,'')}?text=${msg}`, '_blank');
+}
+
+// ── ADMIN ──
+function showAdminLogin() {
+  document.getElementById('admin-login-overlay').style.display = 'flex';
+  document.getElementById('admin-pwd-input').value = '';
+  document.getElementById('admin-pwd-input').focus();
+}
+function verifyAdmin() {
+  const pwd = document.getElementById('admin-pwd-input').value;
+  if (pwd === 'ExMo200') {
+    document.getElementById('admin-login-overlay').style.display = 'none';
+    renderAdminData();
+    showScreen('screen-admin');
+  } else {
+    showToast('Senha incorrecta', true);
+  }
+}
+function adminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach((t,i) => {
+    const tabs = ['utilizadores','sistema','banco','api','checkout'];
+    t.classList.toggle('active', tabs[i]===tab);
+  });
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('admin-'+tab).classList.add('active');
+}
+function updateAdminStats() {
+  document.getElementById('a-total-users').textContent = adminState.users.length;
+  document.getElementById('a-active').textContent = adminState.users.length;
+  document.getElementById('a-bets').textContent = adminState.bets.length;
+  const totalPago = adminState.bets.filter(b=>b.ganho>0).reduce((a,b)=>a+b.ganho,0);
+  document.getElementById('a-pago').textContent = totalPago.toLocaleString() + ' Kz';
+}
+function renderAdminData() {
+  updateAdminStats();
+  // Users
+  const ul = document.getElementById('users-list');
+  if (adminState.users.length === 0) { ul.textContent = 'Nenhum utilizador ainda.'; }
+  else ul.innerHTML = adminState.users.map(u => `
+    <div style="padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="font-weight:700">${u.name}</div>
+      <div style="color:var(--muted);font-size:.75rem">${u.email} · ${u.pais} · ${u.nivel}</div>
+      <div style="color:var(--muted);font-size:.75rem">Ref: ${u.inviteRef||'Direto'} · ${u.joinDate}</div>
+    </div>`).join('');
+  // Bets
+  const bl = document.getElementById('bets-list');
+  if (adminState.bets.length === 0) { bl.textContent = 'Sem apostas.'; }
+  else bl.innerHTML = adminState.bets.slice(-10).reverse().map(b => `
+    <div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between">
+      <div><div style="font-weight:600;font-size:.82rem">${b.user}</div><div style="color:var(--muted);font-size:.72rem">${b.data}</div></div>
+      <div style="text-align:right"><div style="color:${b.ganho>0?'var(--green)':'var(--red)'};font-weight:700;font-size:.85rem">${b.ganho>0?'+':'-'}${(b.ganho||b.perda).toLocaleString()} Kz</div><div style="color:var(--muted);font-size:.72rem">${b.origem}</div></div>
+    </div>`).join('');
+  // Motivational
+  const ml = document.getElementById('motivational-msgs');
+  ml.innerHTML = [...adminState.motivationalWin, ...adminState.motivationalLose].map(m =>
+    `<div>✦ ${m}</div>`).join('');
+  // API keys
+  renderApiKeys();
+  // IBANs
+  renderIbans();
+}
+
+function addApiKey() {
+  const svc = document.getElementById('new-api-service').value;
+  const key = document.getElementById('new-api-key').value.trim();
+  if (!key) { showToast('Insere a chave', true); return; }
+  adminState.apiKeys.push({ svc, key: key.substring(0,8)+'••••••••' });
+  document.getElementById('new-api-key').value = '';
+  renderApiKeys();
+  showToast('Chave adicionada ✅');
+}
+function renderApiKeys() {
+  const el = document.getElementById('api-keys-list');
+  el.innerHTML = adminState.apiKeys.map((k,i) =>
+    `<div class="payment-row">
+      <div><div class="payment-info">${k.svc}</div><div class="payment-sub">${k.key}</div></div>
+      <button class="remove-btn" onclick="adminState.apiKeys.splice(${i},1);renderApiKeys()">Remover</button>
+    </div>`).join('') || '<div style="font-size:.83rem;color:var(--muted)">Nenhuma chave configurada.</div>';
+}
+function addIban() {
+  const iban = document.getElementById('new-iban').value.trim();
+  const banco = document.getElementById('new-banco').value.trim();
+  if (!iban) { showToast('Insere o IBAN', true); return; }
+  adminState.ibans.push({ iban, banco });
+  document.getElementById('new-iban').value = '';
+  document.getElementById('new-banco').value = '';
+  renderIbans();
+}
+function renderIbans() {
+  const el = document.getElementById('iban-list');
+  el.innerHTML = adminState.ibans.map((b,i) =>
+    `<div class="payment-row">
+      <div><div class="payment-info">${b.banco||'Banco'}</div><div class="payment-sub">${b.iban}</div></div>
+      <button class="remove-btn" onclick="adminState.ibans.splice(${i},1);renderIbans()">Remover</button>
+    </div>`).join('') || '<div style="font-size:.83rem;color:var(--muted)">Nenhum IBAN adicionado.</div>';
+}
+function savePayment(type) { showToast('Dados guardados ✅'); }
+function saveWA() {
+  adminState.waNumber = document.getElementById('admin-wa').value;
+  showToast('WhatsApp guardado ✅');
+}
+function changeChatBg(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const chat = document.getElementById('game-chat');
+  chat.style.backgroundImage = `url(${url})`;
+  chat.style.backgroundSize = 'cover';
+  showToast('Fundo actualizado ✅');
+}
+
+// ── TOAST ──
+function showToast(msg, err=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (err?' error':'') + ' show';
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── ADMIN TAB CLICKS ──
+document.querySelectorAll('.admin-tab').forEach((tab, i) => {
+  const names = ['utilizadores','sistema','banco','api','checkout'];
+  tab.onclick = () => adminTab(names[i]);
+});
+
+// ── BET VALUE TOGGLES in admin ──
+document.querySelectorAll('#bet-values-admin .bet-chip').forEach(c => {
+  c.onclick = () => c.classList.toggle('selected');
+});
+</script>
+</body>
+</html>
